@@ -1,6 +1,8 @@
 // prelaunch-check rule engine. Pure functions over [{path, text}]: shared by the CLI (files from disk) and the
 // browser page (files from a zip). No network code anywhere in this package.
 
+import { PQ_RULES, checkPq } from './pq.js';
+
 const SITE = 'https://www.pogan-cristian.com';
 
 export const SEVERITIES = ['critical', 'high', 'medium', 'info'];
@@ -72,6 +74,7 @@ export const RULES = {
     fix: 'Move the call that needs this secret to the server (an Edge Function or API route) and rotate the key.',
     guide: `${SITE}/vibe-coded-app-security`,
   },
+  ...PQ_RULES,
 };
 
 // ------------------------------------------------------------------ helpers
@@ -271,6 +274,7 @@ export function check(files) {
   notes.sqlFiles = files.filter((f) => /\.sql$/i.test(f.path)).length;
   checkSql(files, out);
   checkSupabaseConfig(files, out);
+  checkPq(files, out);
   const keep = ignoreFilter(files);
   const seen = new Set();
   const findings = out.filter(keep).filter((x) => { const k = `${x.id}|${x.path}|${x.line}|${x.detail}`; if (seen.has(k)) return false; seen.add(k); return true; })

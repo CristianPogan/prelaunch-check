@@ -11,7 +11,7 @@ const pkg = JSON.parse(read('package.json'));
 export const REPO = 'https://github.com/CristianPogan/prelaunch-check'; // owner decision pending (SPEC §13)
 
 const strip = (src) => src.replace(/^import .*?;\s*$/gm, '').replace(/^export\s+/gm, '');
-const script = '\n"use strict";\n(() => {\n' + ['src/filter.js', 'src/rules.js', 'src/zip.js', 'web/app.js'].map((p) => `// ---- ${p}\n` + strip(read(p))).join('\n') + '\n})();\n';
+const script = '\n"use strict";\n(() => {\n' + ['src/filter.js', 'src/pq.js', 'src/rules.js', 'src/zip.js', 'web/app.js'].map((p) => `// ---- ${p}\n` + strip(read(p))).join('\n') + '\n})();\n';
 const style = read('web/style.css');
 const hash = (s) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
 

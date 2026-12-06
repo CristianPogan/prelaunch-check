@@ -24,6 +24,15 @@ It reads your project on your machine and sends nothing anywhere. There is no ne
 | SEC001 | critical / high | Live Stripe, OpenAI, Anthropic, AWS, GitHub, Resend or Twilio keys in the code |
 | SEC002 | high | `.env` with secrets that is not in `.gitignore` |
 | SEC003 | high | Any secret behind a public env prefix |
+| PQ001 | medium | Node.js version below 22.20 (no ML-KEM in its bundled OpenSSL) |
+| PQ002 | info | Login tokens signed with RS256, PS256 or ES256 |
+| PQ003 | info | Library that only does classical public-key crypto (node-forge, jsrsasign, elliptic…) |
+| PQ004 | medium | nginx, Apache or Node TLS settings that rule out post-quantum key exchange |
+| PQ005 | medium | AWS load balancer policy without "PQ" in its name |
+| PQ006 | medium | SSH `KexAlgorithms` without mlkem768x25519-sha256 or sntrup761x25519-sha512 |
+| PQ007 | info | New P-256 key generated in code |
+
+The PQ rules are readiness checks, not leaks: they never raise a critical, so `--fail-on high` ignores them.
 
 The Supabase **anon / publishable** key is not reported: it is public by design, and row level security is what protects your data.
 

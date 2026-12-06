@@ -3,7 +3,7 @@
 export const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', '.nuxt', '.output', '.svelte-kit', '.vercel',
   '.netlify', 'coverage', '.turbo', '.cache', 'vendor', '.venv', 'venv', '__pycache__', '.idea', '.vscode']);
 export const SKIP_FILES = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|.*\.min\.js|.*\.map)$/;
-export const TEXT_EXT = /\.(m?[jt]sx?|cjs|json|sql|toml|ya?ml|vue|svelte|astro|html?|css|md|txt|py|rb|go|php|sh|conf|ini)$|(^|\/)\.(env[\w.-]*|gitignore|prelaunchcheckignore)$/i;
+export const TEXT_EXT = /\.(m?[jt]sx?|cjs|json|sql|toml|ya?ml|vue|svelte|astro|html?|css|md|txt|py|rb|go|php|sh|conf|ini|tf|dockerfile)$|(^|\/)\.(env[\w.-]*|gitignore|prelaunchcheckignore|nvmrc|node-version)$|(^|\/)(Dockerfile[\w.-]*|sshd?_config|ssh_config|config)$/i;
 export const MAX_BYTES = 2 * 1024 * 1024;
 
 export function isScannable(path, size) {
