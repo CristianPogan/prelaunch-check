@@ -32,5 +32,13 @@
     "launch-checklist"
   ],
   "author": "Cristian Pogan (https://www.pogan-cristian.com)",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CristianPogan/prelaunch-check.git"
+  },
+  "homepage": "https://github.com/CristianPogan/prelaunch-check#readme",
+  "bugs": {
+    "url": "https://github.com/CristianPogan/prelaunch-check/issues"
+  }
 }

@@ -8,7 +8,7 @@ import { RULES } from '../src/rules.js';
 const root = new URL('..', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const pkg = JSON.parse(read('package.json'));
-export const REPO = 'https://github.com/CristianPogan/prelaunch-check'; // owner decision pending (SPEC §13)
+export const REPO = 'https://github.com/CristianPogan/prelaunch-check'; 
 
 const strip = (src) => src.replace(/^import .*?;\s*$/gm, '').replace(/^export\s+/gm, '');
 const script = '\n"use strict";\n(() => {\n' + ['src/filter.js', 'src/pq.js', 'src/rules.js', 'src/zip.js', 'web/app.js'].map((p) => `// ---- ${p}\n` + strip(read(p))).join('\n') + '\n})();\n';
