@@ -1,13 +1,16 @@
 # prelaunch-check
 
-Check your Lovable, Bolt or Replit app's code for the Supabase and secret-key mistakes that leak data, **locally, before launch**.
+Check your Lovable, Bolt or Replit app's code for the Supabase and secret-key mistakes that leak data, plus the settings that block post-quantum encryption, **locally, before launch**.
 
 ```
-npx prelaunch-check            # in your project folder
-npx prelaunch-check ./my-app --fail-on high   # in CI
+npx prelaunch-check                            # in your project folder
+npx prelaunch-check ./my-app --fail-on high    # in CI
 ```
 
-It reads your project on your machine and sends nothing anywhere. There is no network code in the package, and a test makes sure it stays that way.
+> Not on npm yet. Until it is, run it from source (Node 18+, no install step):
+> `git clone https://github.com/CristianPogan/prelaunch-check && node prelaunch-check/bin/prelaunch-check.js ./my-app`
+
+**No terminal?** The same checks run in your browser at [pogan-cristian.com/prelaunch-check](https://www.pogan-cristian.com/prelaunch-check): drop your project's zip or folder and it is read inside the tab. Nothing is uploaded.
 
 ## What it finds
 
@@ -36,9 +39,15 @@ The PQ rules are readiness checks, not leaks: they never raise a critical, so `-
 
 The Supabase **anon / publishable** key is not reported: it is public by design, and row level security is what protects your data.
 
+## How it stays private
+
+- **Command line:** there is no network code in the package (no `fetch`, `http`, `https`, `net`, `dgram`), and `test/rules.test.js` fails if any appears. Zero dependencies, so nothing else is pulled in.
+- **Browser page:** one self-contained HTML file with a Content-Security-Policy of `connect-src 'none'`, so the browser itself refuses any request the page might make. No analytics, cookies, fonts or third-party scripts, and nothing is stored. `test/web.test.js` checks the policy, the script hashes and 19 forbidden APIs.
+- **Check it yourself:** open the Network tab while a check runs, run it with Wi-Fi off, or save the page and open it from disk.
+
 ## Why
 
-In November 2026, research into Lovable apps found thousands whose databases answered strangers. The causes were all in the projects' own code: tables without row level security, policies that allow everyone, and service role keys in the browser. These are visible in the repository before anything goes live.
+In November 2026, [research into Lovable apps](https://www.pogan-cristian.com/lovable-supabase-data-exposure) found thousands whose databases answered strangers. The causes were all in the projects' own code: tables without row level security, policies that allow everyone, and service role keys in the browser. These are visible in the repository before anything goes live.
 
 This tool does not replace Supabase's Security Advisor, which checks the live database. It checks what the Advisor cannot see: your front-end code, your `.env` files and your migrations, before the database exists.
 
@@ -57,11 +66,23 @@ This tool does not replace Supabase's Security Advisor, which checks the live da
 - **It never tests a live app.** Do not use it, or anything like it, to test apps you do not own.
 - **A clean report is not proof of safety.** Also open your live app signed out in a private window and check what the Network tab returns.
 
+## Development
+
+```
+npm test            # node --test, 13 tests
+npm run build:web   # builds dist/prelaunch-check.html
+npm run preview     # serves it on localhost:4317 with the production CSP header
+```
+
+Rules live in `src/rules.js` (leaks) and `src/pq.js` (post-quantum readiness). They are pure functions over `[{path, text}]`, shared by the CLI and the browser page. Issues and false-positive reports are welcome.
+
 ## More
 
 - [Where the Supabase service role key must never be](https://www.pogan-cristian.com/supabase-service-role-key)
 - [Supabase row level security: how to check yours](https://www.pogan-cristian.com/supabase-row-level-security)
 - [Security checklist for vibe-coded apps](https://www.pogan-cristian.com/vibe-coded-app-security)
+- [Post-quantum encryption: what your host already did](https://www.pogan-cristian.com/post-quantum-encryption-small-business)
+- [Will Chrome block your site on 15 March 2027?](https://www.pogan-cristian.com/chrome-p256-certificate-deadline)
 
 Want a person to review the whole app before launch? [Launch review](https://www.pogan-cristian.com/vibe-coded-app-security).
 
