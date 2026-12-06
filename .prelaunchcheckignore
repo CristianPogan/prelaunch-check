@@ -1,0 +1,2 @@
+# This CLI makes no network connections, so its Node.js floor does not affect TLS.
+package.json PQ001
