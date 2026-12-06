@@ -51,6 +51,7 @@ export const PQ_RULES = {
 };
 
 const CODE_FILE = /\.(m?[jt]sx?|cjs|py|go|rb|php)$/i;
+const PQ_TEST_PATH = /(^|\/)(__tests__|tests?|spec|fixtures?|__mocks__)\/|\.(test|spec)\.[cm]?[jt]sx?$/i;
 const CLASSICAL_LIBS = ['node-forge', 'jsrsasign', 'elliptic', 'node-rsa', 'eccrypto', 'secp256k1'];
 
 function nodeMajor(spec) {
@@ -63,6 +64,7 @@ function eachLine(text, fn) { text.split(/\r?\n/).forEach((l, i) => fn(l, i + 1)
 export function checkPq(files, out) {
   for (const f of files) {
     const { path, text } = f;
+    if (PQ_TEST_PATH.test(path)) continue; // test fixtures are not your settings
     const name = path.split('/').pop();
 
     // PQ001: Node.js version pins

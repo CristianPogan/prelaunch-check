@@ -51,3 +51,7 @@ test('modern settings: no post-quantum findings', () => {
 test('the file filter reads the new config files', () => {
   for (const p of ['.nvmrc', '.node-version', 'Dockerfile', 'infra/main.tf', 'ops/sshd_config', 'deploy/nginx.conf']) assert.ok(isScannable(p, 10), p);
 });
+
+test('test files are not read as settings', () => {
+  assert.deepEqual(pq(check([{ path: 'test/tls.test.js', text: "x({ ecdhCurve: 'X25519' })\n" }, { path: 'src/__tests__/a.ts', text: "alg: 'RS256'\n" }])), []);
+});
