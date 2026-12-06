@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%%CSP%%">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Check your Lovable or Bolt app for data leaks, in your browser | prelaunch-check</title>
+<meta name="description" content="Free and open source: drop your Lovable, Bolt or Replit project and find Supabase and secret-key mistakes before launch. Checked inside your browser; nothing is uploaded.">
+<link rel="icon" href="data:,">
+<style>%%STYLE%%</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__in">
+    <span class="brand">prelaunch-check <small>v%%VERSION%%</small></span>
+    <a href="https://www.pogan-cristian.com/vibe-coded-app-security">by Cristian Pogan</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Check your Lovable or Bolt app for data leaks before launch</h1>
+    <p class="lede">Drop your project's zip or folder. It is read and checked <strong>inside this browser tab</strong>: nothing is uploaded, and this page is not allowed to send anything anywhere.</p>
+  </section>
+
+  <section id="drop" class="drop" aria-label="Drop your project here">
+    <p class="drop__big">Drop the project zip or folder here</p>
+    <p class="drop__or">or</p>
+    <div class="buttons">
+      <label class="btn">Choose a zip<input id="zip" type="file" accept=".zip,application/zip"></label>
+      <label class="btn btn--ghost">Choose a folder<input id="folder" type="file" webkitdirectory multiple></label>
+    </div>
+    <p class="hint">From Lovable: connect GitHub, then on GitHub use Code › Download ZIP. <a href="https://www.pogan-cristian.com/download-lovable-project">How to download your Lovable project</a>.</p>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <div id="results"></div>
+  <button id="clear" class="btn btn--ghost clear" type="button" hidden>Clear results</button>
+
+  <section class="verify">
+    <h2>Don't take our word for it: check that nothing leaves your machine</h2>
+    <ol>
+      <li><strong>Watch the network.</strong> Open your browser's developer tools, go to the Network tab, then run a check. You will see no requests.</li>
+      <li><strong>Go offline.</strong> Once this page has loaded, turn off Wi-Fi and run the check. It still works.</li>
+      <li><strong>Keep your own copy.</strong> Save this page (it is one file) and open it from your disk, offline. That copy can never change.</li>
+    </ol>
+    <p class="muted">How it is enforced: the page carries a Content-Security-Policy with <code>connect-src 'none'</code>, so the browser refuses any request the page might try to make. It has no analytics, cookies, fonts or third-party scripts, and stores nothing. One limit we state plainly: a policy cannot stop a page from navigating itself away; this code never does that, the source is public, and the offline copy settles it.</p>
+  </section>
+
+  <section class="checks">
+    <h2>What it checks</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Mistake</th><th>Severity</th></tr></thead>
+      <tbody>%%RULE_ROWS%%</tbody>
+    </table>
+    <p class="muted">Your Supabase anon (publishable) key is not reported: it is public by design, and row level security is what protects your data. This tool reads code only. Supabase's Security Advisor checks the live database; use both.</p>
+  </section>
+
+  <section class="dev">
+    <h2>For developers and CI</h2>
+    <pre><code>npx prelaunch-check
+npx prelaunch-check ./my-app --fail-on high</code></pre>
+    <p class="muted">Node 18+, no dependencies, no network code. MIT licence. Source: <a href="%%REPO%%">%%REPO_LABEL%%</a>.</p>
+  </section>
+
+  <section class="ethics">
+    <p>This tool reads your own code. Do not use it, or anything like it, to test apps you don't own. A clean result is not proof of safety.</p>
+    <p>Want a person to review the whole app before real customers arrive? <a href="https://www.pogan-cristian.com/vibe-coded-app-security">Launch review</a>.</p>
+  </section>
+</main>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

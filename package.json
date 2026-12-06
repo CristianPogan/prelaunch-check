@@ -1,14 +1,36 @@
 {
   "name": "prelaunch-check",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Check your Lovable, Bolt or Replit app's code for the Supabase and secret-key mistakes that leak data, locally, before launch.",
   "type": "module",
-  "bin": { "prelaunch-check": "bin/prelaunch-check.js" },
+  "bin": {
+    "prelaunch-check": "bin/prelaunch-check.js"
+  },
   "exports": "./src/rules.js",
-  "files": ["bin", "src", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/*.test.js" },
-  "keywords": ["supabase", "row-level-security", "lovable", "bolt", "security", "secrets", "vibe-coding", "launch-checklist"],
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:web": "node scripts/build-web.js",
+    "preview": "node scripts/build-web.js && node scripts/serve.js"
+  },
+  "keywords": [
+    "supabase",
+    "row-level-security",
+    "lovable",
+    "bolt",
+    "security",
+    "secrets",
+    "vibe-coding",
+    "launch-checklist"
+  ],
   "author": "Cristian Pogan (https://www.pogan-cristian.com)",
   "license": "MIT"
 }

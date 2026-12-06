@@ -122,7 +122,7 @@ test('CLI: exit code 1 on critical, 0 on clean, JSON parses', () => {
 
 test('no network code anywhere in the package', () => {
   const root = new URL('..', import.meta.url).pathname;
-  const files = [...readdirSync(join(root, 'src')).map((f) => join(root, 'src', f)), join(root, 'bin', 'prelaunch-check.js')];
+  const files = [...readdirSync(join(root, 'src')).map((f) => join(root, 'src', f)), join(root, 'bin', 'prelaunch-check.js'), join(root, 'web', 'app.js')];
   for (const f of files) {
     const s = readFileSync(f, 'utf8');
     for (const bad of ['fetch(', 'node:http', 'node:https', 'node:net', 'XMLHttpRequest', 'WebSocket', 'node:dgram']) assert.ok(!s.includes(bad), `${f} contains ${bad}`);
