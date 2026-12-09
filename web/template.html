@@ -45,7 +45,7 @@
       <li><strong>Go offline.</strong> Once this page has loaded, turn off Wi-Fi and run the check. It still works.</li>
       <li><strong>Keep your own copy.</strong> Save this page (it is one file) and open it from your disk, offline. That copy can never change.</li>
     </ol>
-    <p class="muted">How it is enforced: the page carries a Content-Security-Policy with <code>connect-src 'none'</code>, so the browser refuses any request the page might try to make. It has no analytics, cookies, fonts or third-party scripts, and stores nothing. One limit we state plainly: a policy cannot stop a page from navigating itself away; this code never does that, the source is public, and the offline copy settles it.</p>
+    <p class="muted">How it is enforced: the page carries a Content-Security-Policy with <code>connect-src 'none'</code>, so the browser refuses any request the page might try to make. It has no analytics, cookies, fonts or third-party scripts, and stores nothing. The server that hosts it counts page visits (the address, including any campaign tag, and the referring site; no cookies, no IP address); your files are never part of that. One limit we state plainly: a policy cannot stop a page from navigating itself away; this code never does that, the source is public, and the offline copy settles it.</p>
   </section>
 
   <section class="checks">

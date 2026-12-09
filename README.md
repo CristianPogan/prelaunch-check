@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://www.pogan-cristian.com/prelaunch-check">Try it in your browser</a></b>
+  <b><a href="https://www.pogan-cristian.com/prelaunch-check?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=browser_page">Try it in your browser</a></b>
   &nbsp;·&nbsp; <a href="#run-it-in-your-terminal">Run it in your terminal</a>
   &nbsp;·&nbsp; <a href="#what-it-finds">What it finds</a>
   &nbsp;·&nbsp; <a href="#how-it-stays-private">How it stays private</a>
@@ -44,7 +44,7 @@ Node 18+, nothing to install, no dependencies.
 
 ## No terminal? Use the browser page
 
-Open **[pogan-cristian.com/prelaunch-check](https://www.pogan-cristian.com/prelaunch-check)** and drop your project's zip or folder. It is read inside the tab and **nothing is uploaded**. Every finding comes with the reason, the fix, and a step-by-step guide.
+Open **[pogan-cristian.com/prelaunch-check](https://www.pogan-cristian.com/prelaunch-check?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=browser_page)** and drop your project's zip or folder. It is read inside the tab and **nothing is uploaded**. Every finding comes with the reason, the fix, and a step-by-step guide.
 
 <p align="center">
   <img src="docs/browser-page.png" alt="The browser page after checking a project: severity counts, then each finding with why, fix and location" width="760">
@@ -133,12 +133,12 @@ flowchart LR
 ```
 
 - **Command line:** there is no network code in the package (no `fetch`, `http`, `https`, `net`, `dgram`), and a test fails if any appears. Zero dependencies, so nothing else is pulled in.
-- **Browser page:** one self-contained HTML file whose Content-Security-Policy is `connect-src 'none'`, so the browser itself refuses any request the page might make. No analytics, cookies, fonts or third-party scripts, and nothing is stored. A test checks the policy, the script hashes and 19 forbidden APIs.
+- **Browser page:** one self-contained HTML file whose Content-Security-Policy is `connect-src 'none'`, so the browser itself refuses any request the page might make. No analytics, cookies, fonts or third-party scripts, and nothing is stored. The server that hosts it counts page visits (address, campaign tag and referring site; no cookies, no IP address); your files are never part of that. A test checks the policy, the script hashes and 19 forbidden APIs.
 - **Check it yourself:** open the Network tab while a check runs, turn Wi-Fi off, or save the page and open it from disk.
 
 ## Why it exists
 
-In November 2026, [Crissy Field's research](https://www.crissyfield.de/research/lovable-en/) found **24,664 Lovable sites** sending database records on page load, and **7,403** with readable tables holding email addresses. The causes were all in the projects' own code and are visible in the repository before anything goes live. [More on what happened](https://www.pogan-cristian.com/lovable-supabase-data-exposure).
+In November 2026, [Crissy Field's research](https://www.crissyfield.de/research/lovable-en/) found **24,664 Lovable sites** sending database records on page load, and **7,403** with readable tables holding email addresses. The causes were all in the projects' own code and are visible in the repository before anything goes live. [More on what happened](https://www.pogan-cristian.com/lovable-supabase-data-exposure?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=guide).
 
 **Use it alongside Supabase's Security Advisor, not instead of it.** The Advisor checks the live database. prelaunch-check checks what the Advisor cannot see: your front-end code, your `.env` files and your migrations, before the database exists.
 
@@ -159,14 +159,14 @@ Rules live in `src/rules.js` (leaks) and `src/pq.js` (post-quantum readiness): p
 
 ## Guides
 
-- [Where the Supabase service role key must never be](https://www.pogan-cristian.com/supabase-service-role-key)
-- [Supabase row level security: how to check yours](https://www.pogan-cristian.com/supabase-row-level-security)
-- [Security checklist for vibe-coded apps](https://www.pogan-cristian.com/vibe-coded-app-security)
-- [Post-quantum encryption: what your host already did](https://www.pogan-cristian.com/post-quantum-encryption-small-business)
-- [Will Chrome block your site on 15 March 2027?](https://www.pogan-cristian.com/chrome-p256-certificate-deadline)
+- [Where the Supabase service role key must never be](https://www.pogan-cristian.com/supabase-service-role-key?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=guide)
+- [Supabase row level security: how to check yours](https://www.pogan-cristian.com/supabase-row-level-security?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=guide)
+- [Security checklist for vibe-coded apps](https://www.pogan-cristian.com/vibe-coded-app-security?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=guide)
+- [Post-quantum encryption: what your host already did](https://www.pogan-cristian.com/post-quantum-encryption-small-business?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=guide)
+- [Will Chrome block your site on 15 March 2027?](https://www.pogan-cristian.com/chrome-p256-certificate-deadline?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=guide)
 
-Want a person to review the whole app before launch? [Launch review](https://www.pogan-cristian.com/vibe-coded-app-security).
+Want a person to review the whole app before launch? [Launch review](https://www.pogan-cristian.com/vibe-coded-app-security?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=guide).
 
 ---
 
-<p align="center"><sub>MIT licence · Node 18+ · no dependencies · by <a href="https://www.pogan-cristian.com">Cristian Pogan</a></sub></p>
+<p align="center"><sub>MIT licence · Node 18+ · no dependencies · by <a href="https://www.pogan-cristian.com?utm_source=github&utm_medium=readme&utm_campaign=prelaunch_check&utm_content=guide">Cristian Pogan</a></sub></p>
