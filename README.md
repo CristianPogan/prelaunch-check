@@ -3,12 +3,11 @@
 Check your Lovable, Bolt or Replit app's code for the Supabase and secret-key mistakes that leak data, plus the settings that block post-quantum encryption, **locally, before launch**.
 
 ```
-npx prelaunch-check                            # in your project folder
-npx prelaunch-check ./my-app --fail-on high    # in CI
+npx github:CristianPogan/prelaunch-check                            # in your project folder
+npx github:CristianPogan/prelaunch-check ./my-app --fail-on high    # in CI
 ```
 
-> Not on npm yet. Until it is, run it from source (Node 18+, no install step):
-> `git clone https://github.com/CristianPogan/prelaunch-check && node prelaunch-check/bin/prelaunch-check.js ./my-app`
+Node 18+, nothing to install: npx runs it straight from this repository. (A shorter `npx prelaunch-check` comes when it is on npm.)
 
 **No terminal?** The same checks run in your browser at [pogan-cristian.com/prelaunch-check](https://www.pogan-cristian.com/prelaunch-check): drop your project's zip or folder and it is read inside the tab. Nothing is uploaded.
 
