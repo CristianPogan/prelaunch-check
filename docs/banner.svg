@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="prelaunch-check: find the Supabase and secret-key mistakes that leak data, before launch">
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#16243B" stroke-width="1"/></pattern></defs>
+<rect width="1280" height="320" rx="16" fill="#0E1A2E"/><rect width="1280" height="320" rx="16" fill="url(#g)"/>
+<g transform="translate(1000 48)">
+  <path d="M110 8l86 32v68c0 58-38 96-86 116-48-20-86-58-86-116V40z" fill="#13233D" stroke="#F3C433" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M72 116l26 26 52-56" fill="none" stroke="#F3C433" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="96" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" fill="#F3C433">$ npx github:CristianPogan/prelaunch-check</text>
+<text x="92" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="66" font-weight="800" fill="#FFFFFF">prelaunch-check</text>
+<text x="96" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#C9D6EA">Find the Supabase and secret-key mistakes that leak data, before launch.</text>
+<rect x="96" y="240" width="204" height="34" rx="17" fill="#1C2B45" stroke="#2E4266"/><text x="198" y="262" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C9D6EA">Runs on your machine</text>
+<rect x="312" y="240" width="169" height="34" rx="17" fill="#1C2B45" stroke="#2E4266"/><text x="396" y="262" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C9D6EA">Nothing uploaded</text>
+<rect x="493" y="240" width="178" height="34" rx="17" fill="#1C2B45" stroke="#2E4266"/><text x="582" y="262" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C9D6EA">Zero dependencies</text>
+<rect x="683" y="240" width="126" height="34" rx="17" fill="#1C2B45" stroke="#2E4266"/><text x="746" y="262" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C9D6EA">MIT licence</text>
+</svg>

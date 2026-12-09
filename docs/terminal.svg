@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="534" viewBox="0 0 980 534" role="img" aria-label="Terminal output of prelaunch-check on a demo project: 2 critical and 3 high findings">
+<rect width="980" height="534" rx="12" fill="#0E1A2E"/><path d="M0 12a12 12 0 0 1 12-12h956a12 12 0 0 1 12 12v26H0z" fill="#16243B"/>
+<circle cx="22" cy="19" r="6" fill="#FF5F57"/><circle cx="42" cy="19" r="6" fill="#FEBC2E"/><circle cx="62" cy="19" r="6" fill="#28C840"/>
+<text x="490" y="24" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#7F8EA8">~/my-lovable-app</text>
+<text x="28" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#F3C433" xml:space="preserve">$ npx github:CristianPogan/prelaunch-check ./my-lovable-app</text>
+<text x="28" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#7F8EA8" xml:space="preserve">prelaunch-check · 6 files read locally, 1 SQL file · nothing was sent anywhere</text>
+<text x="28" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#FF6B6B" font-weight="700" xml:space="preserve">CRITICAL (2)</text>
+<text x="28" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#E6EDF7" xml:space="preserve">  SB002 Supabase service role key behind a public environment variable</text>
+<text x="28" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#8FB3FF" xml:space="preserve">    → .env:1  VITE_SUPABASE_SERVICE_ROLE_KEY</text>
+<text x="28" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#E6EDF7" xml:space="preserve">  SB001 Supabase service role key in browser code</text>
+<text x="28" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#8FB3FF" xml:space="preserve">    → src/integrations/supabase/client.ts:2  service_role JWT eyJhbG…ssss</text>
+<text x="28" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#FFA94D" font-weight="700" xml:space="preserve">HIGH (3)</text>
+<text x="28" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#E6EDF7" xml:space="preserve">  SEC002 .env file with secrets is not ignored by git</text>
+<text x="28" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#8FB3FF" xml:space="preserve">    → .env:1</text>
+<text x="28" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#E6EDF7" xml:space="preserve">  SB003 Table without row level security</text>
+<text x="28" y="408" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#8FB3FF" xml:space="preserve">    → supabase/migrations/1.sql:1  public.profiles</text>
+<text x="28" y="432" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#E6EDF7" xml:space="preserve">  SB004 Policy that lets everyone in</text>
+<text x="28" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#8FB3FF" xml:space="preserve">    → supabase/migrations/1.sql:2  "all" on profiles (all, anon)</text>
+<text x="28" y="504" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#E6EDF7" font-weight="700" xml:space="preserve">Summary: 2 critical, 3 high, 0 medium, 0 info</text>
+</svg>
