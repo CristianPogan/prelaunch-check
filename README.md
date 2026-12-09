@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0E1A2E?style=flat-square"></a>
-  <img alt="Node 18 or later" src="https://img.shields.io/badge/node-%E2%89%A518-0E1A2E?style=flat-square&logo=node.js&logoColor=white">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-0E1A2E?style=flat-square">
-  <img alt="No network code" src="https://img.shields.io/badge/network%20code-none-0E1A2E?style=flat-square">
-  <img alt="18 tests" src="https://img.shields.io/badge/tests-18%20passing-2E7D32?style=flat-square">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-F3C433?style=flat-square&labelColor=0E1A2E"></a>
+  <img alt="Node 18 or later" src="https://img.shields.io/badge/node-%E2%89%A518-F3C433?style=flat-square&labelColor=0E1A2E&logo=node.js&logoColor=white">
+  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-F3C433?style=flat-square&labelColor=0E1A2E">
+  <img alt="No network code" src="https://img.shields.io/badge/network%20code-none-F3C433?style=flat-square&labelColor=0E1A2E">
+  <img alt="18 tests" src="https://img.shields.io/badge/tests-18%20passing-2E7D32?style=flat-square&labelColor=0E1A2E">
 </p>
 
 <p align="center">
@@ -62,13 +62,13 @@ Open **[pogan-cristian.com/prelaunch-check](https://www.pogan-cristian.com/prela
 <tr><td><code>SB001</code></td><td>🔴</td><td>Supabase <b>service role key</b> in code that ships to the browser</td></tr>
 <tr><td><code>SB002</code></td><td>🔴</td><td>Service role key behind a public env prefix (<code>VITE_</code>, <code>NEXT_PUBLIC_</code>, <code>EXPO_PUBLIC_</code>, <code>REACT_APP_</code>, <code>PUBLIC_</code>)</td></tr>
 <tr><td><code>SB003</code></td><td>🟠</td><td>Table created in a migration <b>without row level security</b></td></tr>
-<tr><td><code>SB004</code></td><td>🟠 🟡</td><td>Policy that lets everyone write / read (<code>using (true)</code>, <code>with check (true)</code> for public or anon)</td></tr>
+<tr><td><code>SB004</code></td><td>🟠&nbsp;🟡</td><td>Policy that lets everyone write / read (<code>using (true)</code>, <code>with check (true)</code> for public or anon)</td></tr>
 <tr><td><code>SB005</code></td><td>🟡</td><td>Any signed-in user can read every row of a per-user table</td></tr>
 <tr><td><code>SB006</code></td><td>🟡</td><td><code>SECURITY DEFINER</code> function without a fixed <code>search_path</code></td></tr>
 <tr><td><code>SB007</code></td><td>🔵</td><td>Public storage bucket</td></tr>
 <tr><td><code>SB008</code></td><td>🔵</td><td>Edge Function with <code>verify_jwt = false</code></td></tr>
 <tr><td colspan="3"><b>Secrets</b></td></tr>
-<tr><td><code>SEC001</code></td><td>🔴 🟠</td><td>Live Stripe, OpenAI, Anthropic, AWS, GitHub, Resend or Twilio keys in the code</td></tr>
+<tr><td><code>SEC001</code></td><td>🔴&nbsp;🟠</td><td>Live Stripe, OpenAI, Anthropic, AWS, GitHub, Resend or Twilio keys in the code</td></tr>
 <tr><td><code>SEC002</code></td><td>🟠</td><td><code>.env</code> with secrets that git would commit</td></tr>
 <tr><td><code>SEC003</code></td><td>🟠</td><td>Any secret behind a public env prefix</td></tr>
 <tr><td colspan="3"><b>Post-quantum readiness</b> (never critical, so <code>--fail-on high</code> ignores them)</td></tr>
@@ -117,11 +117,19 @@ jobs:
 
 ```mermaid
 flowchart LR
-    A["Your project<br/>folder or zip"] --> B["Same rules<br/>src/rules.js · src/pq.js"]
-    B --> C["Terminal<br/>no network code at all"]
-    B --> D["Browser tab<br/>connect-src 'none'"]
-    C --> E["Findings, with<br/>why · fix · guide"]
-    D --> E
+    subgraph M["Your machine: nothing leaves it"]
+        direction LR
+        A["Your project<br/>folder or zip"] --> B["Same rules<br/>src/rules.js · src/pq.js"]
+        B --> C["Terminal<br/>no network code"]
+        B --> D["Browser tab<br/>connect-src 'none'"]
+        C --> E["Findings<br/>why · fix · guide"]
+        D --> E
+    end
+    classDef box fill:#0E1A2E,stroke:#F3C433,stroke-width:2px,color:#FFFFFF
+    classDef out fill:#F3C433,stroke:#F3C433,color:#0E1A2E
+    class A,B,C,D box
+    class E out
+    style M fill:transparent,stroke:#8FB3FF,stroke-width:2px,stroke-dasharray:6 4,color:#8FB3FF
 ```
 
 - **Command line:** there is no network code in the package (no `fetch`, `http`, `https`, `net`, `dgram`), and a test fails if any appears. Zero dependencies, so nothing else is pulled in.
