@@ -47,7 +47,7 @@ Node 18+, nothing to install, no dependencies.
 Open **[pogan-cristian.com/prelaunch-check](https://www.pogan-cristian.com/prelaunch-check)** and drop your project's zip or folder. It is read inside the tab and **nothing is uploaded**. Every finding comes with the reason, the fix, and a step-by-step guide.
 
 <p align="center">
-  <img src="docs/browser-results.png" alt="The browser page after checking a project: severity counts, then each finding with why, fix and location" width="760">
+  <img src="docs/browser-page.png" alt="The browser page after checking a project: severity counts, then each finding with why, fix and location" width="760">
 </p>
 
 > **From Lovable:** connect GitHub, then on GitHub use **Code › Download ZIP**, and drop that zip on the page.
