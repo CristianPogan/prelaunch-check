@@ -31,6 +31,7 @@ export function formatText(result, { color = true } = {}) {
     }
     lines.push('');
   }
+  if (notes.sqlFiles && !notes.supabase) lines.push(c('dim', 'Note: No Supabase project found (no supabase/ folder, @supabase package or auth.* in SQL), so the row level security checks were skipped.'));
   if (notes.anonKey) lines.push(c('dim', 'Note: your Supabase anon (publishable) key is in the front end. That is expected: it is public by design, and row level security is what protects the data.'));
   lines.push(`${c('bold', 'Summary:')} ${SEVERITIES.map((s) => `${counts[s]} ${s}`).join(', ')}`);
   lines.push(c('dim', 'Silence a finding: add "prelaunch-check-ignore SB003" in a comment on that line, or list it in .prelaunchcheckignore.'));

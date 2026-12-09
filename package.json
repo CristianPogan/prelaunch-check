@@ -1,6 +1,6 @@
 {
   "name": "prelaunch-check",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Check your Lovable, Bolt or Replit app's code for the Supabase and secret-key mistakes that leak data, locally, before launch.",
   "type": "module",
   "bin": {

@@ -74,6 +74,7 @@ function render(result) {
     card.append(a);
     box.append(card);
   }
+  if (notes.sqlFiles && !notes.supabase) box.append(el('p', 'note', 'No Supabase project found (no supabase/ folder, @supabase package or auth.* in SQL), so the row level security checks were skipped.'));
   if (notes.anonKey) box.append(el('p', 'note', 'Your Supabase anon (publishable) key is in the front end. That is expected: it is public by design, and row level security is what protects the data.'));
 }
 

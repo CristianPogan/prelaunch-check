@@ -96,6 +96,13 @@ const SECRET_PATTERNS = [
 ];
 const SECRET_NAME = /(SECRET|PRIVATE|SERVICE_ROLE|PASSWORD|PASSWD)/i;
 
+// Documentation keys (AWS publishes AKIAIOSFODNN7EXAMPLE) and keys shown as an input's placeholder text are samples.
+function isSampleKey(key, text, pos) {
+  if (/EXAMPLE/i.test(key)) return true;
+  const lineText = text.slice(text.lastIndexOf('\n', pos) + 1, (text.indexOf('\n', pos) + 1 || text.length + 1) - 1);
+  return /placeholder\s*[=:]/i.test(lineText);
+}
+
 export const mask = (s) => (s.length <= 12 ? s.slice(0, 3) + '…' : s.slice(0, 6) + '…' + s.slice(-4));
 
 function b64urlJson(part) {
@@ -131,11 +138,22 @@ function splitName(qualified) {
 }
 
 // ------------------------------------------------------------------ .gitignore (enough of it for env files)
+// Every .gitignore in the tree counts, for the paths under its own folder, as git does. A pattern without a slash
+// matches a file or folder name at any depth; one with a slash is anchored to the .gitignore's folder.
 function gitignoreMatcher(files) {
-  const gi = files.find((f) => f.path === '.gitignore');
-  const pats = (gi ? gi.text.split(/\r?\n/) : []).map((l) => l.trim()).filter((l) => l && !l.startsWith('#') && !l.startsWith('!'));
-  const res = pats.map((p) => new RegExp('^' + p.replace(/^\//, '').replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*').replace(/\?/g, '.') + '$'));
-  return (path) => res.some((r) => r.test(path) || r.test(base(path)));
+  const rules = [];
+  for (const gi of files.filter((f) => base(f.path) === '.gitignore')) {
+    const dir = gi.path.slice(0, -'.gitignore'.length); // '' or 'plane/'
+    for (const raw of gi.text.split(/\r?\n/)) {
+      const l = raw.trim();
+      if (!l || l.startsWith('#') || l.startsWith('!')) continue;
+      const p = l.replace(/\/$/, '');
+      const anchored = p.includes('/');
+      const body = p.replace(/^\//, '').replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*\//g, '\u0001').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]').replace(/\u0001/g, '(?:.*/)?');
+      rules.push({ dir, re: new RegExp(anchored ? `^${body}(?:/.*)?$` : `(?:^|/)${body}(?:/.*)?$`) });
+    }
+  }
+  return (path) => rules.some(({ dir, re }) => path.startsWith(dir) && re.test(path.slice(dir.length)));
 }
 
 // ------------------------------------------------------------------ ignore comments and .prelaunchcheckignore
@@ -172,7 +190,7 @@ function checkKeysInCode(file, out, notes) {
   if (/\bsb_publishable_/.test(text) || /SUPABASE_(ANON|PUBLISHABLE)_KEY/.test(text)) notes.anonKey = true;
   if (TEST_PATH.test(path)) return;
   for (const [label, re] of SECRET_PATTERNS) {
-    for (const m of text.matchAll(re)) out.push({ id: 'SEC001', path, line: line(m.index), detail: `${label} ${mask(m[0])}`, severity: client ? 'critical' : 'high' });
+    for (const m of text.matchAll(re)) if (!isSampleKey(m[0], text, m.index)) out.push({ id: 'SEC001', path, line: line(m.index), detail: `${label} ${mask(m[0])}`, severity: client ? 'critical' : 'high' });
   }
   // public env variables named like a service role key, read from code
   for (const m of text.matchAll(/\b((?:VITE|NEXT_PUBLIC|EXPO_PUBLIC|REACT_APP|PUBLIC)_[A-Z0-9_]*SERVICE_ROLE[A-Z0-9_]*)\b/g)) {
@@ -272,7 +290,10 @@ export function check(files) {
     checkEnvFile(f, out, ignoredByGit);
   }
   notes.sqlFiles = files.filter((f) => /\.sql$/i.test(f.path)).length;
-  checkSql(files, out);
+  // The SQL rules are about Supabase's exposed API: on plain Postgres or SQLite, row level security is not the protection.
+  notes.supabase = files.some((f) => /(^|\/)supabase\//.test(f.path) || (base(f.path) === 'package.json' && /"@supabase\//.test(f.text)) ||
+    (/\.sql$/i.test(f.path) && /\bauth\.(uid|users|jwt|role)\b|\bto\s+(anon|authenticated)\b/i.test(f.text)));
+  if (notes.supabase) checkSql(files, out);
   checkSupabaseConfig(files, out);
   checkPq(files, out);
   const keep = ignoreFilter(files);

@@ -128,3 +128,47 @@ test('no network code anywhere in the package', () => {
     for (const bad of ['fetch(', 'node:http', 'node:https', 'node:net', 'XMLHttpRequest', 'WebSocket', 'node:dgram']) assert.ok(!s.includes(bad), `${f} contains ${bad}`);
   }
 });
+
+// False positives found on 9 Dec 2026 by running the check on a real open-source monorepo (Plane).
+test('nested .gitignore files cover the .env files in their own folders', () => {
+  const r = check(readProject(project({
+    'plane/.gitignore': 'node_modules\n.env\n',
+    'plane/.env': 'DB_PASSWORD=supersecretvalue\n',
+    'plane/apps/api/.env': 'SECRET_KEY=anothersecretvalue\n',
+    'other/.env': 'DB_PASSWORD=supersecretvalue\n',
+  })));
+  assert.deepEqual(ids(r).filter((x) => x.startsWith('SEC002')), ['SEC002:other/.env']);
+});
+
+test('a key shown as an input placeholder is not reported', () => {
+  const r = check(readProject(project({
+    'src/Form.tsx': `<input name="key" placeholder="${'sk-' + 'q'.repeat(40)}" />\nconst cfg = { placeholder: "${'sk-' + 'r'.repeat(40)}" };\n`,
+  })));
+  assert.deepEqual(ids(r), []);
+});
+
+test("AWS's documented example key is not reported", () => {
+  const r = check(readProject(project({ 'api/views.py': `doc = {"AWSAccessKeyId": "${'AKIA' + 'IOSFODNN7EXAMPLE'}"}\n` })));
+  assert.deepEqual(ids(r), []);
+});
+
+test('gitignore globs: **/, anchored paths and folder patterns', () => {
+  const r = check(readProject(project({
+    '.gitignore': '**/.env.local\n/config/.env\nsecrets/\n',
+    'apps/web/.env.local': 'DB_PASSWORD=supersecretvalue\n',
+    'config/.env': 'DB_PASSWORD=supersecretvalue\n',
+    'secrets/.env': 'DB_PASSWORD=supersecretvalue\n',
+    'apps/config/.env': 'DB_PASSWORD=supersecretvalue\n',
+  })));
+  assert.deepEqual(ids(r).filter((x) => x.startsWith('SEC002')), ['SEC002:apps/config/.env']);
+});
+
+test('plain Postgres or SQLite schemas (no Supabase) get no row level security findings', () => {
+  const sql = 'create table users (id serial primary key, email text);\ncreate table posts (id serial primary key, user_id int);\n';
+  const plain = check(readProject(project({ 'package.json': '{"dependencies":{"pg":"^8.11.3"}}', 'db/schema.sql': sql })));
+  assert.deepEqual(ids(plain), []);
+  const viaPackage = check(readProject(project({ 'package.json': '{"dependencies":{"@supabase/supabase-js":"^2"}}', 'db/schema.sql': sql })));
+  assert.deepEqual(ids(viaPackage), ['SB003:db/schema.sql', 'SB003:db/schema.sql']);
+  const viaFolder = check(readProject(project({ 'supabase/migrations/1.sql': sql })));
+  assert.equal(viaFolder.findings.filter((f) => f.id === 'SB003').length, 2);
+});

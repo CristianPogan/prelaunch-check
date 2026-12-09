@@ -37,6 +37,8 @@ npx prelaunch-check ./my-app --fail-on high    # in CI
 
 The PQ rules are readiness checks, not leaks: they never raise a critical, so `--fail-on high` ignores them.
 
+The SB rules on SQL run only in Supabase projects (a `supabase/` folder, an `@supabase/` package, or `auth.*` in the SQL): on plain Postgres or SQLite, row level security is not what protects the data.
+
 The Supabase **anon / publishable** key is not reported: it is public by design, and row level security is what protects your data.
 
 ## How it stays private
@@ -69,7 +71,7 @@ This tool does not replace Supabase's Security Advisor, which checks the live da
 ## Development
 
 ```
-npm test            # node --test, 13 tests
+npm test            # node --test, 18 tests
 npm run build:web   # builds dist/prelaunch-check.html
 npm run preview     # serves it on localhost:4317 with the production CSP header
 ```
